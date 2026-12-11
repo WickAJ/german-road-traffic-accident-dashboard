@@ -1,0 +1,21 @@
+.vscode/
+
+# Local development files (previously scoped to the version folder)
+.venv/
+__pycache__/
+.pytest_cache/
+*.log
+.DS_Store
+unfall_dashboard_v3/data/accidents-v1.parquet
+unfall_dashboard_v3/data/cache-meta.json
+unfall_dashboard_v3/data-raw/unfallatlas/2020/schema.ini
+unfall_dashboard_v3/data-raw/unfallatlas/2020/Unfallorte2020_LinRef.csv
+unfall_dashboard_v3/data-raw/unfallatlas/2021/schema.ini
+unfall_dashboard_v3/data-raw/unfallatlas/2021/Unfallorte_2021_LinRef.txt
+unfall_dashboard_v3/data-raw/unfallatlas/2022/Unfallorte2022_LinRef.csv
+unfall_dashboard_v3/data-raw/unfallatlas/2023/schema.ini
+unfall_dashboard_v3/data-raw/unfallatlas/2023/Unfallorte2023_LinRef.csv
+unfall_dashboard_v3/data-raw/unfallatlas/2024/schema.ini
+unfall_dashboard_v3/data-raw/unfallatlas/2024/Unfallorte2024_LinRef.csv
+unfall_dashboard_v3/data-raw/unfallatlas/2025/schema.ini
+unfall_dashboard_v3/data-raw/unfallatlas/2025/Unfallorte_2025_LR_BasisDLM.csv

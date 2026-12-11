@@ -1,0 +1,54 @@
+<!-- time page: edit this template independently of the app shell. -->
+    <section class="chart-panel timeline-panel groups-panel" aria-labelledby="groups-title"><div class="panel-heading"><div><h2 id="groups-title">Category Comparison</h2></div><div class="chart-heading-actions"><details class="help"><summary aria-label="About two groups">?</summary><div>Compare up to 5 independet combinations of the following attributes over time: <b>Vehicle, Light, Accident Severity, Road surface</b> and <b>Area</b>. For the vehicles you can choose between either all accidents a vehicle has been involved (containg potentially also other vehicles), all accidents with only this specific vehicle, and all accidents of with only a specific combination of vehciles<br /><br />After selecting a combination, press <b>+</b> to add view them. Press <b>⚙︎</b> to modify an existing selection and <b>-</b> to remove it. <br /><br />The accident data is normalized by the population of the selected area. Hover over the line to view the exact values.<br /><br /> Only attributes that match the current global filters are shown. <i>Note:</i> Comparing vehicle combinations requires careful selection of the combinations to be included.</div></details></div></div>
+      <div class="comparison-builder" id="comparison-builder" aria-label="Configure new line"></div>
+      <div id="groups-legend" class="chart-legend" aria-label="Lines in the chart"></div>
+      <div id="groups-chart" class="svg-chart" aria-label="Lines over time"></div><div class="chart-caption"><span id="groups-caption"></span></div>
+    </section>
+
+  <!-- Event check: selected period with the weeks before and after, compared with the expected accidents (event.js) -->
+      <section class="chart-panel event-panel" id="event-panel" aria-labelledby="event-title">
+        <div class="panel-heading">
+          <div>
+            <h2 id="event-title">Time Anomalies</h2>
+          </div>
+          <div class="chart-heading-actions"><details class="help">
+            <summary aria-label="About the event check">?</summary>
+            <div>
+              Select a period (the calendar in the header or a template), e.g. Christmas, school holidays, a football final or a speed-check week. The chart shows it with 2, 4 or 6 weeks before and after.
+              The comparison is the <b>expected</b> number of accidents on each day, estimated only from the surrounding weeks: their level and trend (a straight line through before and after, so seasonal changes are taken into account) times the usual pattern of that weekday. Nationwide public holidays in the surrounding weeks are left out of this estimate; regional holidays are not included.
+              <b>Holidays: normal days</b> (default) expects a normal week, so the whole drop on holidays such as Christmas or Easter counts as effect of the period. <b>Like Sundays</b> expects Sunday levels on holidays and shows only the effect beyond them – useful when a holiday merely happens to fall into the period (e.g. a speed-check week with Ascension Day).
+              In both cases a drop means fewer accidents, not necessarily safer driving: the data has no traffic volume, and around holidays there is usually much less commuting.
+              The grey band is the normal range (about 95 %): it includes chance and the day-to-day scatter of the surrounding weeks (e.g. weather). Single days outside the band are common; the summary above the chart compares the whole period.
+              <b>All years</b> adds up the same period in every year (for templates such as Easter with the moving dates), aligned at the start of the period. This evens out weather and chance; Corona years 2020/21 are included.
+              All shared filters apply (e.g. only one federal state, road surface dry, certain hours), except the dashboard’s year and month filters: the selected period defines the event.
+              The data only contains accidents with personal injury.
+            </div>
+          </details></div>
+        </div>
+        <div class="event-controls">
+          <select id="event-template" class="compact-select" aria-label="Event templates"></select>
+          <div class="segment" aria-label="Weeks before and after">
+            <button data-event-weeks="2" aria-pressed="false">± 2 weeks</button>
+            <button data-event-weeks="4" aria-pressed="true">± 4 weeks</button>
+            <button data-event-weeks="6" aria-pressed="false">± 6 weeks</button>
+          </div>
+          <div class="segment" aria-label="Years">
+            <button data-event-mode="single" aria-pressed="true">This period</button>
+            <button data-event-mode="combine" aria-pressed="false">All years</button>
+          </div>
+          <div class="segment" aria-label="Expected value on public holidays">
+            <button data-event-holidays="normal" aria-pressed="true" data-tooltip="Holidays in the period are expected like a normal weekday: the drop on holidays counts as part of the event.">Holidays: normal days</button>
+            <button data-event-holidays="sunday" aria-pressed="false" data-tooltip="Holidays in the period are expected like a Sunday: only the effect beyond the holidays remains.">like Sundays</button>
+          </div>
+          <p id="event-summary" class="event-summary" aria-live="polite"></p>
+        </div>
+        <div id="event-chart" class="event-chart" aria-label="Accidents per day around the selected period"></div>
+        <div class="event-legend" aria-label="Legend">
+          <span><i class="key-observed"></i>Accidents per day</span>
+          <span><i class="key-expected"></i>Expected (trend × weekday)</span>
+          <span><i class="key-band"></i>Normal range</span>
+          <span><i class="key-period"></i>Selected period</span>
+          <span><i class="key-holiday"></i>Public holiday</span>
+        </div>
+      </section>
+

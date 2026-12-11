@@ -1,0 +1,280 @@
+/* ranking page styles. Keep new rules scoped to #ranking-page. */
+
+/* Two panels side by side, the bump chart below in full width; the page scrolls (the shared #main does not).
+   The first row leaves the head of the bump chart visible. Stacked on narrow screens. */
+#ranking-page {
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-rows: max(480px, calc(100% - 64px)) max-content; /* the bump chart keeps its full height */
+  gap: 6px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding-right: 4px;
+}
+
+#ranking-page[hidden] {
+  display: none;
+}
+
+#ranking-page .ranking-panel.bump-panel {
+  grid-column: 1 / -1;
+  min-height: max-content; /* never smaller than its content (chart, legend, caption), also in the stacked layout */
+}
+
+/* Stacked: the shared #main does not scroll (overflow: hidden), so this page scrolls itself. */
+@media (max-width: 1100px) {
+  #ranking-page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-rows: minmax(460px, auto);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 4px;
+  }
+}
+
+#ranking-page .ranking-panel {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+#ranking-page .ranking-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+
+#ranking-page .ranking-controls .segment button {
+  font-size: 10px;
+  padding: 7px 10px;
+}
+
+#ranking-page .ranking-chart {
+  flex: 1;
+  min-height: 240px;
+  position: relative;
+}
+
+#ranking-page .ranking-chart svg {
+  display: block;
+  overflow: visible;
+}
+
+/* Axes and grid as on Overview: grid lines .plot-grid, tick labels .plot-label (styles.css); axis line and tick marks
+   in the grid colour; axis titles 9px like the other chart texts. */
+#ranking-page .density-axis .domain,
+#ranking-page .density-axis .tick line {
+  stroke: #edf0f1;
+}
+
+#ranking-page .density-axis text {
+  font-variant-numeric: tabular-nums;
+}
+
+#ranking-page .density-axis-title {
+  font-size: 9px;
+  fill: var(--muted);
+}
+
+/* Bubbles: 2px surface ring keeps overlapping bubbles apart */
+#ranking-page .density-bubble {
+  fill-opacity: .72;
+  stroke: var(--paper);
+  stroke-width: 1.5;
+  transition: fill-opacity .15s;
+}
+
+#ranking-page .density-bubble.is-hovered {
+  fill-opacity: 1;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+#ranking-page .density-label {
+  font-size: 9px;
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+#ranking-page .density-hit {
+  fill: transparent;
+  cursor: pointer;
+}
+
+/* Zoom buttons (shared .zoom-controls): inside the plot area, top right (plot margins 26 / 18 px). */
+#ranking-page .density-zoom-controls {
+  top: 26px;
+  right: 22px;
+}
+
+/* District filter: selected districts outlined, the others muted (they stay visible as context). */
+#ranking-page .density-bubble.is-selected {
+  fill-opacity: 1;
+  stroke: #c66d16; /* selection colour */
+  stroke-width: 2;
+}
+
+#ranking-page .density-bubble.is-dimmed {
+  fill-opacity: .22;
+}
+
+#ranking-page .ranking-row {
+  cursor: pointer;
+}
+
+#ranking-page .ranking-row.is-dimmed .ranking-bar {
+  opacity: .3;
+}
+
+#ranking-page .ranking-row.is-selected .ranking-bar {
+  stroke: #c66d16; /* selection colour */
+  stroke-width: 2;
+}
+
+#ranking-page .ranking-row.is-selected .ranking-name {
+  font-weight: 600;
+}
+
+/* Ranking bars */
+#ranking-page .ranking-bar {
+  transition: opacity .15s;
+}
+
+#ranking-page .ranking-row.is-hovered .ranking-bar {
+  opacity: .8;
+}
+
+#ranking-page .ranking-row.is-hovered .ranking-name {
+  font-weight: 600;
+}
+
+#ranking-page .ranking-name,
+#ranking-page .ranking-value,
+#ranking-page .ranking-rank {
+  font-size: 9px; /* as the other chart texts on Overview */
+  fill: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+#ranking-page .ranking-rank,
+#ranking-page .ranking-value {
+  fill: var(--muted);
+}
+
+#ranking-page .ranking-row-hit {
+  fill: transparent;
+}
+
+#ranking-page .ranking-controls select {
+  font-size: 10px;
+}
+
+/* Ranking bar chart: one line like the timeline controls on Overview (dropdown, buttons, order button right). */
+#ranking-page .ranking-bar-controls {
+  align-self: stretch; /* full panel width, so the order button can sit on the right */
+  flex-wrap: nowrap;
+  align-items: center;
+  min-width: 0;
+}
+
+#ranking-page .ranking-select {
+  flex: 0 1 auto;
+  min-width: 0;
+  align-self: stretch; /* as high as the buttons */
+  border: 1px solid #dfe7f2;
+  border-radius: 6px;
+  background: white;
+  padding: 0 6px;
+  color: var(--ink);
+}
+
+/* Bubble chart: the dropdown stands alone (no button group to stretch to), so it gets the height
+   of a button group directly (33px, as the dropdowns next to the buttons in the other panels and on Overview). */
+#ranking-page #density-measure {
+  align-self: flex-start;
+  height: 33px;
+}
+
+#ranking-page .ranking-order {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+#ranking-page .ranking-order button {
+  display: flex;
+  align-items: center;
+  height: 27px; /* same height as the other buttons */
+  padding: 0 8px;
+  color: var(--ink);
+  background: white;
+  box-shadow: 0 1px 4px #22334f0d;
+}
+
+#ranking-page .ranking-order svg {
+  display: block;
+}
+
+/* Current direction dark, the other one light. */
+#ranking-page .ranking-order .arrow-up,
+#ranking-page .ranking-order button.is-asc .arrow-down {
+  opacity: .3;
+}
+
+#ranking-page .ranking-order button.is-asc .arrow-up {
+  opacity: 1;
+}
+
+#ranking-page .ranking-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Legend above each chart: shared .chart-legend / .legend-item / .legend-dot (styles.css), as on the Overview timeline. */
+#ranking-page .ranking-legend {
+  flex-shrink: 0;
+  gap: 6px; /* same as #overview-legend */
+}
+
+#ranking-page .ranking-key-size {
+  color: var(--muted);
+}
+
+/* Extra text in a legend line (correlation, "Highest 15 of …", bump reading aid), right-aligned; wraps below on narrow panels. */
+#ranking-page .legend-note {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+/* ==== 03 / Rank over time (bump.js) ==== */
+#ranking-page .bump-chart {
+  flex: none;
+  height: 350px; /* with ranks 1–30: ~10.5 px per rank, labels at their points */
+}
+
+#ranking-page .bump-year { stroke: #edf0f1; }
+#ranking-page .bump-below { stroke: #d5dce6; stroke-dasharray: 3 3; }
+#ranking-page .bump-line { fill: none; stroke: var(--line); stroke-width: 2; stroke-opacity: .6; stroke-linejoin: round; pointer-events: none; }
+#ranking-page .bump-line-hit { fill: none; stroke: transparent; stroke-width: 12; cursor: pointer; }
+#ranking-page .bump-dots circle { fill: var(--line); stroke: white; stroke-width: 1.5; cursor: pointer; }
+#ranking-page .bump-label { font-size: 9px; fill: var(--ink); cursor: pointer; }
+#ranking-page .bump-district.is-dimmed { opacity: .3; }
+#ranking-page .bump-district.is-selected .bump-line { stroke-width: 3; stroke-opacity: 1; }
+#ranking-page .bump-district.is-selected .bump-label { font-weight: 650; }
+#ranking-page .bump-district.is-hovered { opacity: 1; }
+#ranking-page .bump-district.is-hovered .bump-line { stroke-width: 3.5; stroke-opacity: 1; }
+#ranking-page .bump-district.is-hovered .bump-label { font-weight: 650; }
+#ranking-page .bump-lines:has(.is-hovered) .bump-district:not(.is-hovered) { opacity: .25; }

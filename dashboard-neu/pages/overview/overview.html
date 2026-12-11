@@ -1,0 +1,155 @@
+<!-- overview page: edit this template independently of the app shell. -->
+
+<!-- 01 / Map: federal states (state colours) or individual accidents (scatterplot) -->
+<section class="chart-panel overview-map-panel">
+  <div class="panel-heading">
+    <div>
+      <h2>Accidents across Germany</h2>
+    </div>
+    <!-- Warning (round "!", filled by map.js): only when areas are grey because of too few accidents. -->
+    <div class="chart-heading-actions">
+    <details class="help data-warning" id="map-warning" hidden><summary aria-label="Some areas are grey: too few accidents" title="Some areas are grey: too few accidents">!</summary><div id="map-warning-text"></div></details>
+    <details class="help">
+      <summary aria-label="About the map">?</summary>
+      <div>
+        Geographical overview of the distribution of road traffic accidents across Germany. Only accident points that match the current global filters are shown.<br /><br />
+
+        Select <b>States</b> to group by federal states or <b>Districts</b> to group by districts (cities and rural districts).<br />
+        Hover over an area to obtain additional information. Click to add or remove it from the filter selection. To find a district manually, search for its name in <b>Find District</b>.<br /><br />
+
+        When selected <b>By population</b>, the traffic data is normalized per 100,000 residents in the selected area (as of 2022).<br />
+        <b>Total</b> shows the absolute number of accidents in that area.<br />
+        <b>Accident locations</b> shows the individual accidents based on the coordinates provided in the data.<br />
+        When fewer than 10,000 accidents are shown, you can hover over individual accidents to see their exact attributes.
+      </div>
+    </details>
+    </div>
+  </div>
+
+  <!-- Always one line (fixed height, so the map size never changes when switching). Short labels are used when
+       the panel is too narrow for the long ones (class is-compact, set by map.js). -->
+  <div class="map-controls" id="map-controls">
+    <!-- What the map shows: area colours per resident or in total (state.mapMode = choropleth + state.mapMeasure),
+         or the individual accident locations (state.mapMode = scatter). -->
+    <div class="map-mode segment" id="map-show" aria-label="Map shows">
+      <button data-map-show="perCapita" aria-pressed="true"><span class="label-long">By population</span><span class="label-short">Per 100k</span></button>
+      <button data-map-show="count" aria-pressed="false">Total</button>
+      <button data-map-show="scatter" aria-pressed="false"><span class="label-long">Accident locations</span><span class="label-short">Locations</span></button>
+    </div>
+    <div class="map-mode segment" id="map-level" aria-label="Map areas">
+      <button data-map-level="states" aria-pressed="true">States</button>
+      <button data-map-level="districts" aria-pressed="false">Districts</button>
+    </div>
+  </div>
+
+  <div class="map-viewport">
+    <div id="overview-map" class="overview-plot"></div>
+    <!-- Find a district (top left on the map): magnifier opens the field; selects the district as filter,
+         switches to districts and zooms there (options filled by map.js). -->
+    <div class="map-search-box" id="map-search-box">
+      <button type="button" id="map-search-toggle" class="map-search-toggle" aria-label="Find a district" aria-expanded="false" aria-controls="map-search">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.3 10.3 14 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+      <input id="map-search" class="map-search" type="search" list="map-search-options" placeholder="Find district…" aria-label="Find a district" autocomplete="off" tabindex="-1">
+      <datalist id="map-search-options"></datalist>
+    </div>
+    <!-- Minimap (bottom left, only while zoomed in): where the visible part lies in Germany (drawn by map.js). -->
+    <svg id="map-minimap" class="map-minimap" width="87" aria-hidden="true" style="display:none">
+      <path class="minimap-land"/>
+      <rect class="minimap-view"/>
+    </svg>
+    <div class="map-zoom-controls zoom-controls" aria-label="Map zoom">
+      <button id="map-zoom-in" type="button" aria-label="Zoom in">+</button>
+      <button id="map-zoom-reset" class="zoom-reset" type="button" aria-label="Reset map zoom">100%</button>
+      <button id="map-zoom-out" type="button" aria-label="Zoom out">−</button>
+    </div>
+  </div>
+
+  <div id="map-status" class="chart-status" role="status"></div>
+  <!-- Legend: continuous bar for area colours and the scatterplot (ends filled by map.js). -->
+  <div class="map-scale">
+    <span id="map-scale-low">Fewer</span>
+    <i></i>
+    <span id="map-scale-high">More accidents</span>
+  </div>
+</section>
+
+<!-- 02 / Accidents over time: timeline or recurring time bins, optionally split by category -->
+<section class="chart-panel overview-line-panel">
+  <div class="panel-heading">
+    <div>
+      <h2>Accidents over time</h2>
+    </div>
+    <details class="help">
+      <summary aria-label="About the overview timeline">?</summary>
+      <div>
+        Show the temporal development of accidents over different time intervals and attributes.<br /><br />
+        
+        Select <b>Timeline</b> for a line chart of the entire time span. <br />
+        Select <b>Weekday, Month, Hour</b> to group the accidents by the corresponding time interval. <br /> <br />
+
+        By default <b>All accidents</b> shows the total number of accidents. <br /> Changing to <b>light conditions, accident severity, road conditions</b> splits up the accidents based on the matching attribute in the underlying data. <br /> <br />
+        Hover over the chart to view the exact values.
+        Clicking a line in the line chart, or a bar in the bar chart adds the selected attribute to the filter.
+    </details>
+  </div>
+
+
+
+  <!-- One line, like the map controls: time axis (state.axis, also used by Two groups on Time & categories)
+       and the category comparison (state.categoryView / state.attribute). -->
+  <div class="overview-line-controls">
+    <div class="segment map-mode" id="overview-time-axis" aria-label="Time axis">
+      <button data-overview-axis="timeline" aria-pressed="true">Timeline</button>
+      <button data-overview-axis="month" aria-pressed="false" data-tooltip="Month of year (cumulative)">Month</button>
+      <button data-overview-axis="weekday" aria-pressed="false" data-tooltip="Weekday (cumulative)">Weekday</button>
+      <button data-overview-axis="hour" aria-pressed="false" data-tooltip="Hour of day (cumulative)">Hour</button>
+    </div>
+    <select id="overview-category" class="overview-category" aria-label="Compare categories">
+      <option value="none">All accidents</option>
+      <option value="light">By light conditions</option>
+      <option value="severity">By accident severity</option>
+      <option value="surface">By road surface</option>
+    </select>
+  </div>
+
+  <div id="overview-legend" class="chart-legend"></div>
+  <div id="overview-line" class="overview-plot"></div>
+  <!-- What a click does (filled by overview.js, same status line as below the map). -->
+  <div id="overview-line-status" class="chart-status" role="status"></div>
+</section>
+
+<!-- 03 / Time patterns: heatmap month × year or hour × weekday -->
+<section class="chart-panel overview-heat-panel">
+  <div class="panel-heading">
+    <div>
+      <h2>Time patterns</h2>
+    </div>
+    <details class="help">
+      <summary aria-label="About time patterns">?</summary>
+      <div>
+        Explore the time patterns within the accident data. Darker colours indicate a higher number of accidents. Hover over an entry to view the exact values. <br /> <br />
+
+        Switch between <b>Month / Year</b> to see the accidents across all months and years, and <b> Hour / Weekday </b> to aggregate them by time across the weekdays. <br /> <br />
+
+        Click on any item to add or remove it from the global filters. Click on a row or column label to select all the entries in that respective row or column.
+      </div>
+    </details>
+  </div>
+
+  <div class="segment map-mode time-pattern-mode" aria-label="Time pattern">
+    <button data-time-pattern="monthYear" aria-pressed="true">Month / Year</button>
+    <button data-time-pattern="weekdayHour" aria-pressed="false">Hour / Weekday</button>
+  </div>
+
+  <div id="overview-heatmap"></div>
+  <div id="overview-weekday-heatmap" class="weekday-heatmap" hidden aria-label="Accidents by hour of day and weekday"></div>
+  <!-- What a click does (filled by overview.js, same status line as below the map). -->
+  <div id="overview-heat-status" class="chart-status" role="status"></div>
+  <!-- Lowest and highest box value at the ends (filled by overview.js). -->
+  <div class="heat-scale">
+    <span id="heat-scale-low">Fewer</span>
+    <i></i>
+    <span id="heat-scale-high">More accidents</span>
+  </div>
+</section>

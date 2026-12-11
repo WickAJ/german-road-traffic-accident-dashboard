@@ -1,0 +1,629 @@
+/* overview page styles. Keep new rules scoped to #overview-page. */
+
+.heat-scale {
+  display: block;
+  width: 65px;
+  height: 6px;
+  border-radius: 2px;
+  background: linear-gradient(90deg,#edf3fc,#3673c7);
+}
+
+#overview-page {
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  gap: 6px;
+}
+
+#overview-page .chart-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 6px 10px 6px;
+}
+
+#overview-page .panel-heading {
+  margin-bottom: 4px;
+  flex-shrink: 0;
+}
+
+#overview-page h2 {
+  font-size: 16px;
+}
+
+.overview-plot {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.overview-axis-title {
+  font-size: 9px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.map-scale,
+.heat-scale {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 9px;
+  color: var(--muted);
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.map-scale i,
+.heat-scale i {
+  width: 85px;
+  height: 5px;
+  background: linear-gradient(90deg,#edf3fc,#2568c4);
+  border-radius: 3px;
+}
+
+#overview-heatmap {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 36px repeat(12,minmax(0,1fr));
+  grid-template-rows: 18px repeat(6,minmax(0,1fr));
+  gap: 5px;
+}
+
+.overview-heat-label {
+  font-size: 10px;
+  color: #6b809f;
+  padding: 0;
+}
+
+.overview-heat-label:hover {
+  color: #c66d16;
+}
+
+.overview-heat-label.year {
+  text-align: left;
+}
+
+.overview-heat-cell {
+  border-radius: 4px;
+  padding: 0;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 0 0 1px #397cd214;
+}
+
+.overview-heat-cell:hover {
+  outline: 2px solid #c66d16;
+  outline-offset: 0;
+}
+
+.overview-heat-cell.selected {
+  outline: 3px solid #c66d16;
+  outline-offset: -2px;
+}
+
+.overview-heat-cell.selected:after {
+  content: "";
+  position: absolute;
+  right: 3px;
+  top: 3px;
+  background: #ed9e52;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+}
+
+@container analysis (max-width:650px) {
+  #overview-page {
+    gap: 10px;
+    grid-template-columns: minmax(0,.85fr) minmax(0,1fr);
+  }
+
+  #overview-page .chart-panel {
+    padding: 11px 10px 9px;
+  }
+
+  #overview-page h2 {
+    font-size: 12px;
+  }
+
+
+  #overview-heatmap {
+    gap: 3px;
+    grid-template-columns: 28px repeat(12,minmax(0,1fr));
+  }
+
+  .overview-heat-cell {
+    font-size: 8px;
+  }
+
+  .overview-heat-label {
+    font-size: 8px;
+  }
+}
+
+@media (max-width:680px) {
+  .overview-heat-cell span {
+    font-size: 7px;
+  }
+}
+
+#overview-page .heat-scale {
+  width: auto;
+  height: 12px;
+  min-height: 12px;
+  flex: none;
+  align-self: stretch;
+  white-space: nowrap;
+}
+
+#overview-page .heat-scale i {
+  flex: 0 0 85px;
+  /* gradient set by overview.js from the quantity palette (shared/colors.js) */
+}
+
+#overview-page .heat-scale span {
+  background: none;
+  width: auto;
+  height: auto;
+}
+
+#overview-page .heat-scale {
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+#overview-page .overview-plot>svg {
+  display: block;
+}
+
+#overview-page {
+  grid-template-columns: minmax(0,1fr) minmax(0,1.15fr);
+  grid-template-rows: minmax(0,1fr) minmax(0,1fr);
+}
+
+.overview-map-panel {
+  grid-column: 1;
+  grid-row: 1/-1;
+}
+
+.overview-line-panel {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.overview-heat-panel {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+#overview-page .overview-heat-cell {
+  font-size: 9px;
+}
+
+#overview-page #overview-heatmap {
+  gap: 4px;
+  grid-template-columns: 30px repeat(12,minmax(0,1fr));
+}
+
+/* One line, never wrapping: a second line would make the map smaller. map.js switches to the short labels
+   (is-compact) when the long ones do not fit. */
+.map-controls {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin: 0 0 8px;
+  flex-shrink: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.map-controls .label-short,
+.map-controls.is-compact .label-long {
+  display: none;
+}
+
+.map-controls.is-compact .label-short {
+  display: inline;
+}
+
+/* District search on the map (top left): magnifier button, field opens next to it. */
+.map-search-box {
+  position: absolute;
+  top: 9px;
+  left: 8px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  border: 1px solid #dbe3ef;
+  border-radius: 6px;
+  background: white;
+  box-shadow: 0 2px 8px #22334f12;
+  overflow: hidden;
+}
+
+.map-search-toggle {
+  width: 34px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: #ffffffee;
+}
+
+.map-search-toggle:hover,
+.map-search-box.is-open .map-search-toggle {
+  background: #edf3fc;
+  color: var(--blue);
+}
+
+.map-search {
+  width: 0;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  font-size: 11px;
+  background: white;
+  color: var(--ink);
+  transition: width .15s;
+}
+
+.map-search-box.is-open .map-search {
+  width: 170px;
+  padding: 0 8px;
+}
+
+.map-search:focus {
+  outline: none;
+}
+
+.map-search-box:focus-within {
+  border-color: #91b3e4;
+}
+
+.map-mode {
+  align-self: start;
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+}
+
+.map-mode button {
+  font-size: 10px;
+  padding: 7px 10px;
+}
+
+.overview-map-panel .overview-plot {
+  position: relative;
+}
+
+/* Minimap: Germany at zoom 1 with the visible part (orange), bottom left on the map, only while zoomed in. */
+.map-minimap {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 10;
+  padding: 4px;
+  box-sizing: content-box;
+  border: 1px solid #dbe3ef;
+  border-radius: 6px;
+  background: #ffffffe6;
+  box-shadow: 0 2px 8px #22334f12;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.minimap-land {
+  fill: #e4eaf2;
+  stroke: #9aa8bb;
+  stroke-width: .7;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+}
+
+.minimap-view {
+  fill: #c66d1622;
+  stroke: #c66d16;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.accident-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Individual accidents. The circles sit inside the zoomed layer: their radius is adjusted in map.js and the
+   outline must not grow with the zoom (non-scaling stroke). */
+.incident-point {
+  cursor: default;
+  fill: #3176ce;
+  fill-opacity: .68;
+  stroke: white;
+  stroke-width: .4;
+  vector-effect: non-scaling-stroke;
+}
+
+.incident-point:hover,
+.incident-point:focus {
+  fill: #de7924;
+  fill-opacity: 1;
+  stroke: #c66d16;
+  stroke-width: 2;
+  outline: none;
+}
+
+.map-points-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.is-overview #cohort-extra-panel {
+  display: none;
+}
+
+.is-overview .sidebar-section:first-of-type {
+  margin-top: 0;
+}
+
+@container analysis (max-width:700px) {
+  #overview-page {
+    grid-template-columns: minmax(0,.95fr) minmax(0,1.15fr);
+  }
+
+  #overview-page #overview-heatmap {
+    gap: 2px;
+    grid-template-columns: 22px repeat(12,minmax(0,1fr));
+  }
+
+  #overview-page .overview-heat-cell span {
+    display: none;
+  }
+
+  .overview-heat-label {
+    font-size: 7px;
+  }
+
+  .map-mode button {
+    font-size: 8px;
+    padding: 6px;
+  }
+
+  .overview-heat-panel .heat-scale {
+    font-size: 8px;
+  }
+
+  .map-scale {
+    font-size: 8px;
+  }
+
+  .map-scale i {
+    width: 45px;
+  }
+}
+
+/* Map (pages/overview/map.js): area shapes (states or districts), border layer on top, individual points in between. */
+.map-area {
+  cursor: pointer;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* No browser focus ring: it would draw a rectangle around the area's bounding box (also after a mouse click).
+   Keyboard focus is shown by the orange outline instead (here and in the border layer, see map.js). */
+.map-area:focus {
+  outline: none;
+}
+
+.map-area:focus-visible {
+  stroke: #c66d16;
+  stroke-width: 3;
+}
+
+.map-borders {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.workspace.is-overview {
+  transition: none;
+}
+
+.state-hover-halo,
+.state-hover-outline {
+  pointer-events: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.map-viewport #overview-map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  cursor: grab;
+}
+
+.map-viewport #overview-map:active {
+  cursor: grabbing;
+}
+
+/* Zoom buttons (+ / 100% / −): shared class .zoom-controls in styles.css. */
+
+/* Time-axis buttons and category dropdown in one line, like the map controls. */
+.overview-line-controls {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.overview-line-controls .overview-category {
+  flex: 0 1 auto;
+  min-width: 0;
+  align-self: stretch; /* as high as the buttons, also when they get smaller */
+  border: 1px solid #dfe7f2;
+  border-radius: 6px;
+  background: white;
+  padding: 0 6px;
+  font-size: 10px;
+  color: var(--ink);
+}
+
+.overview-heat-cell.is-dimmed {
+  opacity: .62;
+  filter: saturate(.65);
+}
+
+.overview-heat-cell.is-dimmed:hover,
+.overview-heat-cell.is-dimmed:focus-visible {
+  opacity: .85;
+}
+
+#overview-legend {
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 9px;
+}
+
+/* ---------- Time patterns: switch + both heatmaps (drawn with D3) ----------
+   Classes use the prefix tp- because styles.css already has older global .heat-* rules. */
+#overview-page .time-pattern-mode {
+  align-self: start;
+  margin: 0 0 8px;
+  flex-shrink: 0;
+}
+
+/* The heatmaps are SVGs now; this replaces the former CSS grid of buttons. */
+#overview-page #overview-heatmap,
+#overview-page #overview-weekday-heatmap {
+  display: block;
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+#overview-page #overview-heatmap[hidden],
+#overview-page #overview-weekday-heatmap[hidden] {
+  display: none;
+}
+
+#overview-page #overview-heatmap > svg,
+#overview-page #overview-weekday-heatmap > svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+#overview-page .tp-cell {
+  cursor: pointer;
+  stroke: #397cd214;
+  stroke-width: 1;
+}
+
+#overview-page .tp-cell:hover {
+  stroke: #c66d16;
+  stroke-width: 2;
+}
+
+#overview-page .tp-cell.selected {
+  stroke: #c66d16;
+  stroke-width: 3;
+}
+
+#overview-page .tp-cell.is-dimmed {
+  opacity: .62;
+  filter: saturate(.65);
+}
+
+#overview-page .tp-cell.is-dimmed:hover {
+  opacity: .85;
+}
+
+#overview-page .tp-label {
+  font-size: 10px;
+  fill: #6b809f;
+  cursor: pointer;
+}
+
+#overview-page .tp-label:hover,
+#overview-page .tp-label.selected {
+  fill: #c66d16;
+}
+
+#overview-page .tp-label.selected {
+  font-weight: 650;
+}
+
+/* Click areas of the column heads (labels may be left out for lack of space) and of the row labels. */
+#overview-page .tp-col-hit,
+#overview-page .tp-row-hit {
+  fill: transparent;
+  cursor: pointer;
+}
+
+#overview-page .tp-col-hit:hover,
+#overview-page .tp-row-hit:hover {
+  fill: #c66d1614;
+}
+
+@container analysis (max-width:700px) {
+  #overview-page .tp-label {
+    font-size: 7px;
+  }
+}
+
+
+/* Place names while zoomed in (map.js updateLabels): screen coordinates, above the borders, never clickable. */
+.map-labels {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.map-labels text {
+  font-size: 10px;
+  fill: #22334f;
+  paint-order: stroke;
+  stroke: rgba(255, 255, 255, .9);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.map-labels.is-states text {
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+.map-labels.is-districts text {
+  font-weight: 500;
+}

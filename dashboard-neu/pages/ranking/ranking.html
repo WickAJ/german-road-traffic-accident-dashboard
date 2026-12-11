@@ -1,0 +1,161 @@
+<!-- ranking page: edit this template independently of the app shell. -->
+
+<!-- 01 / Density: are sparsely populated districts safer? (bubble chart, one bubble per district) -->
+<section class="chart-panel ranking-panel">
+  <div class="panel-heading">
+    <div>
+      <h2>Accidents by population density</h2>
+    </div>
+    <div class="chart-heading-actions"><details class="help">
+      <summary aria-label="About the density chart">?</summary>
+      <div>
+        Shows the correlation between the population density and the number of accidents in each district.
+
+        Every circle indicates one district (city or rural district). The area of the circle indicates the district's total population. <br /><br />
+
+        Choose in the dropdown: <b>All accidents</b> includes all accidents, <b>Killed or seriously injured</b> and <b>Fatal accidents</b> only include accidents of that severity. All values are normalized by year and population in the respective area.<br /><br />
+
+        All global filters are applied to filter the data, except geographic filters, as the data is plotted directly. Hover over a bubble to view its precise value or click on it to add it to the global filters and highlight it in the existing chart. Zoom with the mouse wheel or the <b>+ / −</b> buttons (top right), drag to move the view; the percentage button resets the zoom.
+      </div>
+    </details></div>
+  </div>
+
+  <!-- Measure: the same dropdown as in the other two panels (same names, same order). -->
+  <div class="ranking-controls">
+    <select id="density-measure" class="ranking-select" aria-label="Accidents shown on the vertical axis">
+      <option value="all">All accidents</option>
+      <option value="severe">Killed or seriously injured</option>
+      <option value="fatal">Fatal accidents</option>
+    </select>
+  </div>
+
+  <!-- Legend above the chart, like the timeline on Overview (shared .chart-legend). -->
+  <div class="chart-legend ranking-legend" aria-label="Legend">
+    <span class="legend-item"><span class="legend-dot" data-district-key="city"></span>City</span>
+    <span class="legend-item"><span class="legend-dot" data-district-key="district"></span>Rural district</span>
+    <span class="legend-item ranking-key-size">Bubble area = population</span>
+    <!-- Correlation, right-aligned in the legend line (filled by ranking.js). -->
+    <span id="density-correlation" class="legend-item legend-note" aria-live="polite"></span>
+  </div>
+  <div id="density-chart" class="ranking-chart" aria-label="Accidents per resident by population density, one bubble per district"></div>
+  <!-- Status line as on Overview: accident count left, what a click does right (filled by ranking.js). -->
+  <div id="density-status" class="chart-status" role="status"></div>
+</section>
+
+<!-- 02 / Ranking: which districts are the most dangerous? (horizontal bars, top or bottom 15) -->
+<section class="chart-panel ranking-panel">
+  <div class="panel-heading">
+    <div>
+      <h2>Most / least dangerous districts</h2>
+    </div>
+    <div class="chart-heading-actions"><details class="help data-warning" id="ranking-warning" hidden><summary aria-label="Some districts are not ranked: too few cases" title="Some districts are not ranked: too few cases">!</summary><div id="ranking-warning-text"></div></details><details class="help">
+      <summary aria-label="About the district ranking">?</summary>
+      <div>
+        The districts with the  highest and lowest  number of accidents. <br /><br />
+
+        Change between <b>All</b> to include all areas, or only show <b>Cities</b> or <b>Rural districts</b><br /><br />
+
+        Choose in the dropdown: <b>All accidents</b> includes all accidents, <b>Killed or seriously injured</b> and <b>Fatal accidents</b> only include accidents of that severity. All values are normalized by year and population in the respective area. <b>Share of fatal accidents</b> computes the percentage of all accidents in the area with a fatal outcome and is therefore normalized by design.<br /><br />
+
+        Toggle <b>↑↓</b> to change between ascending and descending order.<br /><br />
+
+        All global filters are applied to filter the data except the geographic filters.
+        Hover over bar to view its precise value, or click on it to add it to the global filters and highlight it in the existing chart.
+      </div>
+    </details></div>
+  </div>
+
+  <!-- One line, like the timeline controls on Overview: measure, district type, and the order button on the right. -->
+  <div class="ranking-controls ranking-bar-controls">
+    <label class="sr-only" for="ranking-measure">Ranking measure</label>
+    <select id="ranking-measure" class="ranking-select" aria-label="Ranking measure">
+      <option value="all">All accidents</option>
+      <option value="severe">Killed or seriously injured</option>
+      <option value="fatal">Fatal accidents</option>
+      <option value="fatalShare">Share of fatal accidents</option>
+    </select>
+    <div class="segment" aria-label="District type">
+      <button data-ranking-type="all" aria-pressed="true">All</button>
+      <button data-ranking-type="city" aria-pressed="false">Cities</button>
+      <button data-ranking-type="district" aria-pressed="false">Rural districts</button>
+    </div>
+    <!-- Order: one button, the dark arrow shows the current direction (down = highest first). -->
+    <div class="segment ranking-order">
+      <button type="button" data-ranking-order aria-label="Showing highest first; switch to lowest first" data-tooltip="Highest first\nClick for lowest first">
+        <svg viewBox="0 0 20 16" width="20" height="16" aria-hidden="true">
+          <path class="arrow-down" d="M6 2v11M2.5 9.5 6 13l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="arrow-up" d="M14 14V3M10.5 6.5 14 3l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Legend above the chart, like the timeline on Overview (shared .chart-legend). -->
+  <div class="chart-legend ranking-legend" aria-label="Legend">
+    <span class="legend-item"><span class="legend-dot" data-district-key="city"></span>City</span>
+    <span class="legend-item"><span class="legend-dot" data-district-key="district"></span>Rural district</span>
+    <!-- Which districts ("Highest 15 of …"; the unit is in the status line below), right-aligned in the legend line (filled by ranking.js). -->
+    <span id="ranking-caption" class="legend-item legend-note" aria-live="polite"></span>
+  </div>
+  <div id="ranking-chart" class="ranking-chart ranking-bars" aria-label="District ranking"></div>
+  <!-- Status line as on Overview: unit of the values left, what a click does right (filled by ranking.js). -->
+  <div id="ranking-status" class="chart-status" role="status"></div>
+</section>
+
+<!-- 03 / Rank over time: are the same districts at the top every year? (bump chart, bump.js; full width) -->
+<section class="chart-panel ranking-panel bump-panel" id="bump-panel">
+  <div class="panel-heading">
+    <div>
+      <h2>Most / least dangerous districts by year</h2>
+    </div>
+    <div class="chart-heading-actions"><details class="help data-warning" id="bump-warning" hidden><summary aria-label="Some districts are not ranked in some years: too few cases" title="Some districts are not ranked in some years: too few cases">!</summary><div id="bump-warning-text"></div></details>
+    <details class="help">
+      <summary aria-label="About the rank over time">?</summary>
+      <div>
+        Shows the most or least dangerous districts grouped by calendar year within the current time selection.
+        Select a district to explicitly include its ranking over time.<br /><br />
+
+        Change between <b>All</b> to include all areas, or only show <b>Cities</b> or <b>Rural districts</b><br /><br />
+
+        Choose in the dropdown: <b>All accidents</b> includes all accidents, <b>Killed or seriously injured</b> only accidents of that severity. <b>Fatal accidents</b> cannot be chosen here: per year only a handful of districts have at least 20 of them. All values are normalized by year and population in the respective area.<br /><br />
+
+        Toggle <b>↑↓</b> to change between ascending and descending order.<br /><br />
+
+        All global filters are applied to filter the data except the geographic filters. Hover over a line to view its precise value, or click on it to add it to the global filters and highlight it in the existing chart.
+      </div>
+    </details>
+    </div>
+  </div>
+  <!-- Own controls, same layout as the ranking: measure dropdown, district type, order button on the right.
+       Fatal accidents are listed but disabled: per year only 4–7 districts reach the minimum of 20 cases. -->
+  <div class="ranking-controls ranking-bar-controls">
+    <select id="bump-measure" class="ranking-select" aria-label="Measure">
+      <option value="all">All accidents</option>
+      <option value="severe">Killed or seriously injured</option>
+      <option value="fatal" disabled title="Too few fatal accidents per district and year to rank">Fatal accidents (too few)</option>
+    </select>
+    <div class="segment" aria-label="District type">
+      <button data-bump-type="all" aria-pressed="true">All</button>
+      <button data-bump-type="city" aria-pressed="false">Cities</button>
+      <button data-bump-type="district" aria-pressed="false">Rural districts</button>
+    </div>
+    <div class="segment ranking-order">
+      <button type="button" data-bump-order aria-label="Showing highest first; switch to lowest first" data-tooltip="Highest first">
+        <svg viewBox="0 0 20 16" width="20" height="16" aria-hidden="true">
+          <path class="arrow-down" d="M6 2v11M2.5 9.5 6 13l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="arrow-up" d="M14 14V3M10.5 6.5 14 3l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <!-- Legend above the chart, like the timeline on Overview (shared .chart-legend). -->
+  <div class="chart-legend ranking-legend" aria-label="Legend">
+    <span class="legend-item"><span class="legend-dot" data-district-key="city"></span>City</span>
+    <span class="legend-item"><span class="legend-dot" data-district-key="district"></span>Rural district</span>
+    <!-- Reading aid ("… of the top 15 … were already …"), right-aligned in the legend line (filled by bump.js). -->
+    <span id="bump-caption" class="legend-item legend-note" aria-live="polite"></span>
+  </div>
+  <div id="bump-chart" class="ranking-chart bump-chart" aria-label="Rank of districts per year"></div>
+  <!-- Status line as on Overview: what a click does (filled by bump.js). -->
+  <div id="bump-status" class="chart-status" role="status"></div>
+</section>

@@ -1,0 +1,3 @@
+# CSV preparation and binary export; not needed to run the dashboard.
+pandas>=2.2,<3
+numpy>=2,<3

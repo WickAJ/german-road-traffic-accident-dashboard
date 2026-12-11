@@ -1,0 +1,392 @@
+/* relationships page styles. Keep new rules scoped to #relationships-page. */
+
+.upset-panel {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.upset-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--muted);
+  font-size: 9px;
+  margin: 1px 0 5px;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.upset-pager {
+  display: flex;
+  gap: 4px;
+}
+
+.upset-pager button {
+  height: 21px;
+  width: 24px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: #5277ac;
+}
+
+.upset-pager button:hover:not(:disabled) {
+  background: #edf3fc;
+}
+
+.upset-pager button:disabled {
+  opacity: .3;
+}
+
+#upset-plot {
+  flex: 1;
+  height: auto;
+}
+
+.upset-mode-label {
+  fill: #73849c;
+  font: 9px Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+.upset-mode-label.selected {
+  fill: #b76015;
+  font-weight: 650;
+}
+
+.upset-panel [data-combo],
+.upset-panel [data-vehicle-bit] {
+  cursor: pointer;
+}
+
+.upset-panel [data-combo]:hover .intersection-bar {
+  fill: #c66d16;
+}
+
+.upset-panel [data-vehicle-bit]:hover text {
+  fill: #c66d16;
+}
+
+.upset-panel svg [role=button]:focus-visible {
+  outline: 2px solid #d3873a;
+  outline-offset: 1px;
+}
+
+.upset-message {
+  font-size: 9px;
+  color: #ad6726;
+  padding-top: 4px;
+}
+
+@container analysis (max-width:580px) {
+  .upset-toolbar {
+    font-size: 8px;
+    margin-top: 0;
+    margin-bottom: 2px;
+  }
+
+  .upset-pager button {
+    height: 18px;
+    width: 21px;
+  }
+
+  #upset-plot {
+    min-height: 120px;
+  }
+
+  .upset-mode-label {
+    font-size: 8px;
+  }
+
+  .upset-panel .plot-label {
+    font-size: 8px;
+  }
+}
+
+.lower-charts>.upset-panel {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+}
+
+.upset-panel {
+  max-width: 100%;
+}
+
+.lower-charts>.upset-panel {
+  min-height: 0;
+}
+
+#upset-plot {
+  min-height: 0;
+}
+
+.intersection-settings {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  font-size: 10px;
+  flex-shrink: 0;
+  margin: 5px 0 9px;
+}
+
+.intersection-settings>label {
+  color: var(--muted);
+}
+
+.intersection-settings select {
+  border: 1px solid #dce6f5;
+  border-radius: 5px;
+  background: white;
+  height: 30px;
+  padding: 0 8px;
+  font-size: 11px;
+}
+
+.intersection-settings .chart-legend {
+  margin: 0;
+  gap: 12px;
+}
+
+.intersection-settings .legend-item {
+  font-size: 9px;
+}
+
+.intersection-section {
+  font-size: 8px;
+  fill: #73849c;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+/* Three panels like on Overview: UpSet on top (full width), danger map and fingerprint side by side below.
+   The shared #main does not scroll; below the minimum heights this page scrolls itself. */
+#relationships-page {
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0,1.25fr) minmax(0,1fr);
+  /* second row: at least as tall as the whole fingerprint (no scrolling inside it); the page scrolls instead */
+  grid-template-rows: minmax(300px,.8fr) minmax(max-content,1fr);
+  gap: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding-right: 4px;
+}
+
+#relationships-page[hidden] {
+  display: none;
+}
+
+.intersections-panel #upset-plot {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+}
+
+.intersections-panel [data-combo]:hover .intersection-bar {
+  fill: #c66d16;
+}
+
+.intersections-panel .upset-toolbar {
+  margin-bottom: 0;
+}
+
+@container analysis (max-width:580px) {
+  .intersection-settings {
+    gap: 5px;
+    margin-bottom: 4px;
+  }
+
+  .intersection-settings .chart-legend {
+    gap: 7px;
+  }
+
+  .intersection-settings .legend-item {
+    font-size: 8px;
+  }
+}
+
+.intersection-views {
+  flex-shrink: 0;
+}
+
+.intersection-views button {
+  font-size: 10px;
+  padding: 7px 9px;
+}
+
+.intersections-panel .upset-toolbar {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.intersections-panel .upset-toolbar>span {
+  font-size: 10px;
+}
+
+@container analysis (max-width:580px) {
+  .intersection-views button {
+    font-size: 9px;
+    padding: 6px 8px;
+  }
+
+  .intersections-panel .upset-toolbar>span {
+    font-size: 8px;
+  }
+}
+
+
+/* ==== Panels: column layout as on Overview (heading, controls, chart fills the rest) ==== */
+#relationships-page .chart-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+#relationships-page .intersections-panel { grid-column: 1/-1; grid-row: 1; }
+#relationships-page .danger-panel { grid-column: 1; grid-row: 2; }
+#relationships-page .fingerprint-panel { grid-column: 2; grid-row: 2; }
+/* the danger map takes the height of its row (set by the fingerprint) instead of setting it */
+#relationships-page .danger-panel { contain: size; min-height: 560px; }
+/* a bit taller than the fingerprint needs, so the danger map has room for its dots (most lie close to the x axis) */
+/* the fingerprint fills its panel: its rows grow with the free height (dangermap.js), so it does not set the row height either */
+#relationships-page .fingerprint-panel { min-height: 560px; contain: size; }
+#relationships-page .fingerprint-panel .dm-side { flex: 1; min-height: 0; overflow: hidden; }
+
+/* ==== UpSet (panel 1) ==== */
+#relationships-page .intersections-panel #upset-plot {
+  flex: 1;
+  min-height: 0;
+}
+
+#relationships-page .upset-toolbar-controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#relationships-page .ix-col {
+  fill: transparent;
+}
+
+#relationships-page .ix-col.hot {
+  fill: #eef3fa;
+}
+
+#relationships-page .ix-col.selected {
+  fill: #c66d1612;
+}
+
+/* dot selected in the danger map, and the combination hovered in either chart */
+#relationships-page .ix-col.focus {
+  fill: #fff0df;
+  stroke: #e8b27c;
+  stroke-width: 1;
+}
+
+#relationships-page .ix-col.linked {
+  fill: #e3ecf8;
+}
+
+#relationships-page .dm-dot.linked .dm-mark {
+  stroke: #22334f;
+  stroke-width: 2.5;
+}
+
+/* ==== Danger map (panel 2) and fingerprint (panel 3) ==== */
+#relationships-page .dm-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0 0 6px; font-size: 11px; color: var(--muted); flex-shrink: 0; }
+#relationships-page .dm-controls button { font-size: 11px; }
+#relationships-page .dm-vehicles { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+#relationships-page .dm-vehicles > span { margin-right: 3px; }
+#relationships-page .dm-chip { padding: 3px 8px; border: 1px solid #dce6f5; border-radius: 12px; background: #fff; font-size: 11px; color: var(--ink); }
+#relationships-page .dm-chip:hover { border-color: #9fbbe3; }
+#relationships-page .dm-chip[aria-pressed=true] { border-color: #c66d16; background: #fff0df; }
+#relationships-page .dm-note { color: #9a3412; }
+#relationships-page .dm-map { flex: 1; min-height: 0; min-width: 0; }
+#relationships-page .dm-side { flex: 1; min-height: 0; min-width: 0; overflow-y: auto; overflow-x: hidden; }
+#relationships-page .dm-map svg, #relationships-page .dm-side svg { display: block; }
+#relationships-page .dm-grid { stroke: #dfe5ee; stroke-dasharray: 2 3; }
+#relationships-page .dm-grid.base { stroke: #c9d2de; stroke-dasharray: none; }
+#relationships-page .intersections-panel #upset-plot .plot-grid { stroke-dasharray: 2 3; }
+#relationships-page .intersections-panel #upset-plot .plot-grid.base { stroke-dasharray: none; }
+#relationships-page .intersection-order button { font-size: 10px; padding: 7px 9px; }
+#relationships-page .upset-toolbar-controls { align-items: center; }
+/* "Show" / "Sort by": plain context text in front of each button group, outside its grey box (not clickable) */
+#relationships-page .ix-control { display: flex; align-items: center; gap: 6px; }
+#relationships-page .ix-seg-label { font-size: 10px; color: var(--muted); }
+/* appears only while combinations are selected; orange = selection */
+#relationships-page .ix-clear { padding: 6px 10px; border: 1px solid #c66d16; border-radius: 6px; background: #fff0df; color: #b45309; font-size: 10px; font-weight: 600; }
+#relationships-page .ix-clear:hover { background: #ffe4c4; }
+#relationships-page .ix-clear[hidden] { display: none; }
+#relationships-page .dm-tick { font-size: 10px; fill: #78879d; }
+#relationships-page .dm-tick.one { font-weight: 700; fill: #22334f; }
+#relationships-page .dm-axis { font-size: 11px; fill: #5c6c84; }
+#relationships-page .dm-small { font-size: 10.5px; fill: #78879d; }
+#relationships-page .dm-quadrant { font-size: 10px; font-weight: 700; letter-spacing: .08em; fill: #b3bdcb; }
+#relationships-page .dm-avg { stroke: #22334f; stroke-width: 1; stroke-dasharray: 4 3; }
+#relationships-page .dm-avg-label { font-size: 10px; fill: #22334f; }
+#relationships-page .dm-dot { cursor: pointer; outline: none; }
+#relationships-page .dm-mark { fill: #397cd2; fill-opacity: .72; stroke: #fff; stroke-width: 1.2; }
+#relationships-page .dm-key-circle { fill: none; stroke: #9aa8bb; stroke-width: 1; }
+#relationships-page .dm-dot.few .dm-mark { fill: #fff; stroke: #397cd2; stroke-dasharray: 2 2; }
+#relationships-page .dm-dot:hover .dm-mark, #relationships-page .dm-dot:focus-visible .dm-mark { stroke: #22334f; stroke-width: 2; }
+#relationships-page .dm-dot.selected .dm-mark { fill: #c66d16; fill-opacity: 1; stroke: #fff; stroke-width: 2; stroke-dasharray: none; }
+#relationships-page .dm-dot.alone .dm-mark { stroke: #22334f; stroke-width: 2.5; }
+#relationships-page .dm-label.alone { text-decoration: underline; }
+#relationships-page .dm-dot.compared .dm-mark { fill: #fff; fill-opacity: 1; stroke: #22334f; stroke-width: 2.5; stroke-dasharray: none; }
+/* with a selection the other dots are muted but stay visible as context (same as the Ranking scatter plot) */
+#relationships-page .dm-mark { transition: fill-opacity .15s, stroke-opacity .15s; }
+#relationships-page .dm-dot.muted .dm-mark { fill-opacity: .22; }
+#relationships-page .dm-dot.muted.few .dm-mark { stroke-opacity: .35; }
+#relationships-page .dm-dot.muted:hover .dm-mark { fill-opacity: .72; stroke-opacity: 1; }
+#relationships-page .dm-leader { stroke: #9aa8bb; fill: none; }
+#relationships-page .dm-label { font-size: 11px; fill: #22334f; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+#relationships-page .dm-label.selected { font-weight: 700; fill: #b45309; }
+#relationships-page .dm-label.compared { font-weight: 700; }
+#relationships-page .dm-name { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+#relationships-page .dm-name h3 { margin: 0; font-size: 15px; }
+#relationships-page .dm-stats { margin: 6px 0 4px; font-size: 12px; color: #5c6c84; }
+#relationships-page .dm-stats b { color: var(--ink); }
+#relationships-page .dm-text { margin: 0 0 8px; font-size: 12px; line-height: 17px; }
+#relationships-page .dm-empty { color: var(--muted); }
+/* Text above the fingerprint: two lines each for statistics and sentence, with or without a selection,
+   so the chart below stays in place. */
+#relationships-page #dm-title .dm-name { min-height: 26px; }
+#relationships-page #dm-title .dm-stats { min-height: 32px; }
+#relationships-page #dm-title .dm-text { min-height: 34px; }
+#relationships-page .dm-name h3.dm-empty { font-weight: 600; }
+#relationships-page .dm-name h3.dm-combined { display: flex; align-items: center; gap: 8px; min-width: 0; }
+#relationships-page #dm-title { position: relative; }
+#relationships-page .dm-members { min-width: 0; font-size: 12px; font-weight: 600; }
+#relationships-page .dm-members summary { list-style: none; display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 8px; border: 1px solid #dce6f5; border-radius: 5px; background: white; color: var(--ink); cursor: pointer; white-space: nowrap; }
+#relationships-page .dm-members summary::-webkit-details-marker { display: none; }
+#relationships-page .dm-members summary::after { content: "▾"; color: var(--muted); }
+#relationships-page .dm-members[open] summary::after { content: "▴"; }
+#relationships-page .dm-members ul { position: absolute; z-index: 20; top: 30px; left: 0; right: 0; max-height: 240px; overflow-y: auto; margin: 0; padding: 4px 0; list-style: none; border: 1px solid #dce6f5; border-radius: 6px; background: white; box-shadow: 0 6px 18px rgba(20,40,80,.15); font-weight: 400; cursor: default; }
+#relationships-page .dm-members li button { display: flex; justify-content: space-between; gap: 16px; width: 100%; padding: 3px 10px; border: 0; background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
+#relationships-page .dm-members li button:hover { background: #eef3fa; }
+#relationships-page .dm-members li button[aria-pressed=true] { background: #fff0df; color: #b45309; }
+#relationships-page .dm-members li button span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; }
+#relationships-page .dm-compare select:disabled { opacity: .45; cursor: default; }
+#relationships-page .dm-compare { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 11px; color: var(--muted); }
+#relationships-page .dm-compare select { border: 1px solid #dce6f5; border-radius: 5px; background: white; height: 26px; padding: 0 6px; font-size: 11px; color: var(--ink); max-width: 240px; }
+#relationships-page .dm-key { margin: 2px 0; font-size: 10.5px; color: var(--muted); }
+#relationships-page .dm-key i { display: inline-block; width: 12px; height: 9px; margin: 0 4px 0 10px; vertical-align: -1px; }
+#relationships-page .dm-key i:first-child { margin-left: 0; }
+#relationships-page .dm-key .dm-kc { height: 5px; background: #22334f; }
+#relationships-page .dm-group { font-size: 9.5px; font-weight: 700; letter-spacing: .08em; fill: #78879d; }
+#relationships-page .dm-row { font-size: 11px; fill: #22334f; font-variant-numeric: tabular-nums; }
+#relationships-page .dm-row.strong { font-weight: 700; }
+#relationships-page .dm-one { stroke: #22334f; stroke-width: 1.2; }
+#relationships-page .dm-cbar { fill: #22334f; }
+/* Narrow: the three panels stacked. */
+@container analysis (max-width:820px) {
+  #relationships-page { grid-template-columns: minmax(0,1fr); grid-template-rows: 320px 400px auto; }
+  #relationships-page .danger-panel, #relationships-page .fingerprint-panel { grid-column: 1; }
+  #relationships-page .fingerprint-panel { grid-row: 3; }
+  #relationships-page .dm-side { overflow: visible; }
+}

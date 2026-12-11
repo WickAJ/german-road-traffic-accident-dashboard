@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+raw/
+work/
+reports/
+output/

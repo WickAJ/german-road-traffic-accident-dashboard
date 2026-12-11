@@ -1,0 +1,71 @@
+<!-- relationships page: edit this template independently of the app shell.
+     Three panels: UpSet (top, full width), danger map (bottom left) and fingerprint (bottom right).
+     <b>Show</b> and <b>Sort by</b> apply to the UpSet and the danger map. -->
+
+<!-- 01 / UpSet: accident counts and vehicle matrix per exact vehicle combination (upset.js) -->
+<section id="ix-panel" class="chart-panel intersections-panel">
+  <div class="panel-heading">
+    <div>
+      <h2>Vehicle combinations</h2>
+    </div>
+    <details class="help">
+      <summary aria-label="About the vehicle combinations">?</summary>
+      <div>
+        Each column is an exact observed combination of vehicle types. The bar counts its accidents; the connected dots below show which vehicle types were involved.<br><br>
+        Click a column to filter the dashboard to that combination; click a vehicle name to select every combination with that vehicle (same as "Vehicle &middot; All" in the filters).<br><br>
+        <b>Sort by: Severity</b> orders the columns by the height of their dot in the danger map (combinations with fewer than 30 accidents last); it changes only the order, not which combinations are shown. <b>Show: 15 most frequent</b> always picks the 15 combinations with the most accidents, <b>All combinations</b> every observed one; so rare but severe combinations appear only with <b>All combinations</b>.<br><br>
+        "Only" means no other <i>type</i> was involved: "Passenger car only" includes car against car. Being involved together does not say who hit whom.
+      </div>
+    </details>
+  </div>
+  <div class="upset-toolbar"><span id="upset-range"></span><div class="upset-toolbar-controls"><button type="button" id="ix-clear" class="ix-clear" hidden data-tooltip="Clear the selected combinations in both charts (they also filter the rest of the dashboard)">Remove selection</button><div class="ix-control"><span class="ix-seg-label">Show</span><div class="segment intersection-views" role="group" aria-label="Which combinations are shown"><button data-intersection-view="top" aria-pressed="true" data-tooltip="The 15 combinations with the most accidents">15 most frequent</button><button data-intersection-view="all" aria-pressed="false">All combinations</button></div></div><div class="ix-control"><span class="ix-seg-label">Sort by</span><div class="segment intersection-order" role="group" aria-label="Order of the columns"><button data-ix-order="count" aria-pressed="true">Accidents</button><button data-ix-order="severe" aria-pressed="false" data-tooltip="Highest share of fatal accidents first (or killed or seriously injured, following the button in the danger map). Only changes the order, not which combinations are shown.">Severity</button></div></div></div></div>
+  <div id="upset-plot" class="svg-chart" aria-label="Accident counts and vehicle matrix per exact vehicle combination"></div><div id="upset-message" class="upset-message" role="status" hidden></div>
+  <!-- Status line as on Overview / Ranking: count left, what the user can do right (shared/charts.js setChartStatus). -->
+  <div id="upset-status" class="chart-status" role="status"></div>
+</section>
+
+<!-- 02 / Danger map: one dot per combination, x = accidents (log), y = share of fatal accidents (dangermap.js) -->
+<section class="chart-panel danger-panel">
+  <div class="panel-heading">
+    <div>
+      <h2>Danger map: frequency vs. severity</h2>
+    </div>
+    <div class="chart-heading-actions"><details class="help data-warning" id="dm-warning" hidden><summary aria-label="Few cases: some dots are not reliable" title="Few cases: some dots are not reliable">!</summary><div id="dm-warning-text"></div></details><details class="help">
+      <summary aria-label="About the danger map">?</summary>
+      <div>
+        The same combinations as in the chart above, as dots. Further right = more accidents (log scale); higher = a larger share of them is fatal (or, with the other button, has people killed or seriously injured). The dashed line is the average of all accidents. The most striking combinations are labelled.<br><br>
+        The <b>area</b> of a dot is the number of fatal accidents (or of accidents with people killed or seriously injured): height shows how severe a combination is, area how many severe accidents it accounts for.<br><br>
+        <b>Select</b> a vehicle to select every combination it is part of. Click one or more dots to select them; they are selected in the UpSet too (and vice versa), and the panel on the right shows what makes them different.<br><br>
+        <b>How reliable is a dot?</b> Its height is a share, and its uncertainty depends on the number of severe accidents behind it, not on the number of accidents: 3 fatal accidents out of 300 give 1.0%, but the true value could lie anywhere between about 0.3% and 2.9% (95% interval, shown in the tooltip). Therefore:<br>
+        &bull; fewer than <b>30 accidents</b>: the combination is not shown (with <i>All combinations</i> this always concerns some very rare ones);<br>
+        &bull; fewer than <b>10 fatal</b> (or killed / seriously injured) <b>accidents</b>: hollow, dashed dot; its height is uncertain. With <i>Fatal</i> this mostly concerns rare combinations; <i>Killed or seriously injured</i> has far more cases and gives more stable heights.<br>
+        Many filters (a single year, darkness, a road condition&hellip;) leave few cases per combination: the <b>!</b> button then says which dots are affected.<br><br>
+        The danger map ignores the vehicle and severity filters (the dots are combinations and the height is severity). Shares describe how severe accidents with injuries are, not the risk of having one, and they show associations, not causes.
+      </div>
+    </details></div>
+  </div>
+  <div class="dm-controls"><div class="segment" role="group" aria-label="Height of the dots"><button type="button" data-dm-measure="fatal">Fatal</button><button type="button" data-dm-measure="ksi">Killed or seriously injured</button></div><div id="dm-vehicles" class="dm-vehicles"></div><span id="dm-note" class="dm-note"></span></div>
+  <div id="dm-map" class="dm-map"></div>
+  <!-- Status line as on Overview / Ranking: count left, what the user can do right (shared/charts.js setChartStatus). -->
+  <div id="dm-map-status" class="chart-status" role="status"></div>
+</section>
+
+<!-- 03 / Fingerprint of the combination clicked in the danger map (dangermap.js) -->
+<section class="chart-panel fingerprint-panel">
+  <div class="panel-heading">
+    <div>
+      <h2>Profile of the selection (compared with all accidents)</h2>
+    </div>
+    <div class="chart-heading-actions"><details class="help data-warning" id="dm-profile-warning" hidden><summary aria-label="Few cases: this fingerprint is not reliable" title="Few cases: this fingerprint is not reliable">!</summary><div id="dm-profile-warning-text"></div></details><details class="help">
+      <summary aria-label="About the fingerprint">?</summary>
+      <div>
+        Shows the combinations selected in the danger map or the UpSet (click a dot or column again to remove it). If several are selected, they are added up; the <b>Combination</b> menu lists them and can show one of them alone. Each bar compares how often a circumstance occurs in this combination with all accidents: &times;1 = the same share, &times;2 = twice as often, &frac12; = half as often (log scale).<br><br>
+        Red: clearly more often, blue: clearly less often, grey: no clear difference (95% test against all other accidents). <b>Compare with</b> adds a second combination as a thin dark bar. The selection also filters the other pages; <b>Remove selection</b> in the chart above clears it.<br><br>
+        With fewer than <b>100 accidents</b> the comparison is not reliable: all bars stay grey and the <b>!</b> button warns about it. Each circumstance ignores its own filter. Shares show associations, not causes.
+      </div>
+    </details></div>
+  </div>
+  <div class="dm-side"><div id="dm-title"></div><div id="dm-profile"></div></div>
+  <!-- Status line as on Overview / Ranking: count left, what the user can do right (shared/charts.js setChartStatus). -->
+  <div id="dm-profile-status" class="chart-status" role="status"></div>
+</section>

@@ -1,0 +1,3 @@
+# Optional: only for reading the existing legacy Parquet cache.
+-r requirements.txt
+pyarrow>=20,<24
