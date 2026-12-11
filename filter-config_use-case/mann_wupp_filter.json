@@ -1,0 +1,30 @@
+{
+  "format": "accident-dashboard-filters",
+  "version": 1,
+  "range": {
+    "from": "2020-01-01",
+    "to": "2025-12-31"
+  },
+  "time": null,
+  "years": [],
+  "months": [],
+  "regions": [],
+  "kreise": [
+    "05124",
+    "08222"
+  ],
+  "filters": {
+    "light": [],
+    "severity": [],
+    "surface": [],
+    "vehicles": []
+  },
+  "combinations": [
+    3
+  ],
+  "cycles": {
+    "weekday": [],
+    "month": [],
+    "hour": []
+  }
+}
