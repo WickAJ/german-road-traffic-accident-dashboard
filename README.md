@@ -1,7 +1,7 @@
 # German Road Accident Dashboard
 
 by
-@Aaron,
+@AaronBurat,
 @timoeisert,
 @Turrooo,
 @WickAJ
