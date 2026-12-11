@@ -1,10 +1,10 @@
 # German Road Accident Dashboard
 
 by
-Aaron,
-Timo Eisert,
-Andrea,
-Josias Wick
+@Aaron,
+@timoeisert,
+@Turrooo,
+@WickAJ
 
 A university data visualisation project for exploring road accidents in Germany. Our goal is to make geographic, temporal, and contextual patterns easier to investigate through coordinated interactive views.
 
